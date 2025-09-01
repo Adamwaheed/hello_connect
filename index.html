@@ -3,268 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello Connect</title>
+    <title>Solidarity with Palestine</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'custom-red': '#ff0000',
-                        'custom-green': '#008000',
-                        'custom-green-light': '#00ff00',
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        .flag-stripe {
+            height: 60px;
+        }
+        .flag-black { background-color: #000000; }
+        .flag-white { background-color: #FFFFFF; }
+        .flag-green { background-color: #00732F; }
+        .flag-red { background-color: #CE1126; }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
         }
         
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #000000, #1a1a1a, #2d4a2d);
-            color: #ffffff;
-            min-height: 100vh;
-            line-height: 1.6;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        
-        .header {
-            text-align: center;
-            padding: 3rem 0;
-            background: linear-gradient(45deg, #000000, #ff0000, #008000);
-            background-size: 300% 300%;
-            animation: gradientShift 6s ease infinite;
-            border-radius: 15px;
-            margin-bottom: 3rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-        
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
-        h1 {
-            font-size: 4rem;
-            font-weight: bold;
-            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
-            margin-bottom: 1rem;
-            letter-spacing: 2px;
-        }
-        
-        .content {
-            background: rgba(0, 0, 0, 0.7);
-            padding: 3rem;
-            border-radius: 15px;
-            margin-bottom: 2rem;
-            border: 2px solid #008000;
-            box-shadow: 0 8px 25px rgba(0, 128, 0, 0.3);
-        }
-        
-        .content p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            color: #e0e0e0;
-        }
-        
-        .nav-section {
-            background: rgba(255, 0, 0, 0.1);
-            padding: 2rem;
-            border-radius: 15px;
-            border: 2px solid #ff0000;
-            margin-bottom: 2rem;
-        }
-        
-        .nav-section a {
-            display: inline-block;
-            background: linear-gradient(45deg, #008000, #00ff00);
-            color: #000000;
-            padding: 1rem 2rem;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 128, 0, 0.4);
-            margin-right: 1rem;
-        }
-        
-        .nav-section a:hover {
-            background: linear-gradient(45deg, #00ff00, #008000);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 255, 0, 0.6);
-        }
-        
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-        
-        .feature-card {
-            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(255, 0, 0, 0.1));
-            padding: 2.5rem;
-            border-radius: 15px;
-            border: 1px solid #ff0000;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 128, 0, 0.2), transparent);
-            transition: left 0.5s ease;
-        }
-        
-        .feature-card:hover::before {
-            left: 100%;
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: #008000;
-            box-shadow: 0 10px 30px rgba(0, 128, 0, 0.4);
-        }
-        
-        .feature-card h3 {
-            color: #00ff00;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
-        }
-        
-        .list-section {
-            background: rgba(0, 128, 0, 0.1);
-            padding: 2.5rem;
-            border-radius: 15px;
-            border: 2px solid #008000;
-        }
-        
-        .list-section ul {
-            list-style: none;
-            padding-left: 0;
-        }
-        
-        .list-section li {
-            background: rgba(0, 0, 0, 0.6);
-            margin-bottom: 1rem;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            border-left: 4px solid #ff0000;
-            transition: all 0.3s ease;
-            font-size: 1.1rem;
-        }
-        
-        .list-section li:hover {
-            background: rgba(255, 0, 0, 0.1);
-            border-left-color: #00ff00;
-            transform: translateX(10px);
-        }
-        
-        .divider {
-            height: 3px;
-            background: linear-gradient(90deg, #ff0000, #008000, #000000);
-            margin: 3rem 0;
-            border-radius: 2px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-        }
-        
-        @media (max-width: 768px) {
-            .container {
-                padding: 1rem;
-            }
-            
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            .header {
-                padding: 2rem 1rem;
-            }
-            
-            .content, .nav-section, .list-section {
-                padding: 1.5rem;
-            }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-black via-gray-900 to-green-900 text-white min-h-screen">
-    <div class="max-w-6xl mx-auto p-4 lg:p-8">
-        <!-- Header Section -->
-        <div class="text-center py-12 bg-gradient-to-r from-black via-red-600 to-green-600 rounded-2xl mb-8 shadow-2xl animate-pulse">
-            <h1 class="text-4xl lg:text-6xl font-bold text-white drop-shadow-lg tracking-wider">Hello Connect</h1>
-        </div>
+<body class="bg-white text-gray-800 leading-relaxed">
+    <div class="max-w-4xl mx-auto p-6 lg:p-12">
         
-        <!-- Content Section -->
-        <div class="bg-black/70 backdrop-blur-sm p-6 lg:p-8 rounded-2xl mb-6 border-2 border-green-600 shadow-lg shadow-green-600/30">
-            <p class="text-lg lg:text-xl text-gray-200 leading-relaxed">Welcome to our vibrant platform where connections are made and ideas flourish. Experience the power of community with our modern design featuring bold colors and smooth interactions.</p>
+        <!-- Palestinian Flag -->
+        <div class="mb-12 fade-in">
+            <div class="w-full max-w-md mx-auto">
+                <div class="flag-stripe flag-black"></div>
+                <div class="flag-stripe flag-white"></div>
+                <div class="flag-stripe flag-green"></div>
+                <!-- Red triangle on the left -->
+                <div class="relative -mt-48">
+                    <div class="flag-red" style="
+                        width: 0; 
+                        height: 0; 
+                        border-top: 90px solid #CE1126;
+                        border-bottom: 90px solid #CE1126;
+                        border-right: 120px solid transparent;
+                    "></div>
+                </div>
+            </div>
         </div>
-        
-        <!-- Navigation Section -->
-        <div class="bg-red-600/10 p-6 rounded-2xl border-2 border-red-600 mb-8">
-            <a href="index.html" class="inline-block bg-gradient-to-r from-green-600 to-green-400 text-black font-bold px-6 py-3 rounded-full hover:from-green-400 hover:to-green-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-green-400/50">
-                Home Page
-            </a>
+
+        <!-- Header -->
+        <div class="text-center mb-12 fade-in">
+            <h1 class="text-4xl lg:text-6xl font-light text-gray-900 mb-4">
+                Solidarity with Palestine
+            </h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Standing together for justice, freedom, and human dignity
+            </p>
         </div>
-        
-        <!-- Features Grid -->
-        <div class="grid md:grid-cols-2 gap-6 mb-8">
-            <div class="bg-gradient-to-br from-black/80 to-red-900/20 p-6 lg:p-8 rounded-2xl border border-red-600 hover:border-green-600 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl hover:shadow-green-600/30 group relative overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-green-600/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                <h3 class="text-2xl font-bold text-green-400 mb-4 relative z-10">Connect</h3>
-                <p class="text-gray-300 relative z-10">Build meaningful relationships and expand your network with like-minded individuals.</p>
+
+        <!-- Main Message -->
+        <div class="mb-12 fade-in">
+            <div class="bg-gray-50 p-8 rounded-lg">
+                <p class="text-lg text-gray-700 text-center leading-relaxed">
+                    We stand in solidarity with the Palestinian people in their pursuit of justice, 
+                    freedom, and basic human rights. Every person deserves to live with dignity, 
+                    safety, and hope for the future.
+                </p>
+            </div>
+        </div>
+
+        <!-- Values Section -->
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="text-center p-6 fade-in">
+                <div class="text-4xl mb-4">✊</div>
+                <h3 class="text-xl font-medium text-gray-900 mb-3">Justice</h3>
+                <p class="text-gray-600">
+                    Supporting equal rights and fair treatment for all people, 
+                    regardless of their background.
+                </p>
             </div>
             
-            <div class="bg-gradient-to-br from-black/80 to-red-900/20 p-6 lg:p-8 rounded-2xl border border-red-600 hover:border-green-600 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl hover:shadow-green-600/30 group relative overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-green-600/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                <h3 class="text-2xl font-bold text-green-400 mb-4 relative z-10">Explore</h3>
-                <p class="text-gray-300 relative z-10">Discover new opportunities and experiences that will enrich your journey.</p>
+            <div class="text-center p-6 fade-in">
+                <div class="text-4xl mb-4">🕊️</div>
+                <h3 class="text-xl font-medium text-gray-900 mb-3">Peace</h3>
+                <p class="text-gray-600">
+                    Advocating for peaceful resolutions and an end to 
+                    violence and suffering.
+                </p>
+            </div>
+            
+            <div class="text-center p-6 fade-in">
+                <div class="text-4xl mb-4">❤️</div>
+                <h3 class="text-xl font-medium text-gray-900 mb-3">Compassion</h3>
+                <p class="text-gray-600">
+                    Extending empathy and support to those who are 
+                    suffering and in need.
+                </p>
+            </div>
+            
+            <div class="text-center p-6 fade-in">
+                <div class="text-4xl mb-4">🌍</div>
+                <h3 class="text-xl font-medium text-gray-900 mb-3">Unity</h3>
+                <p class="text-gray-600">
+                    Building bridges across communities and standing 
+                    together for human rights.
+                </p>
             </div>
         </div>
-        
-        <!-- List Section -->
-        <div class="bg-green-600/10 p-6 lg:p-8 rounded-2xl border-2 border-green-600">
-            <ul class="space-y-4">
-                <li class="bg-black/60 p-4 rounded-lg border-l-4 border-red-600 hover:border-l-green-400 hover:bg-red-600/10 transition-all duration-300 transform hover:translate-x-2 text-lg">
-                    Dynamic user interface with modern styling
-                </li>
-                <li class="bg-black/60 p-4 rounded-lg border-l-4 border-red-600 hover:border-l-green-400 hover:bg-red-600/10 transition-all duration-300 transform hover:translate-x-2 text-lg">
-                    Responsive design that works on all devices
-                </li>
-            </ul>
+
+        <!-- Quote -->
+        <div class="mb-12 fade-in">
+            <blockquote class="border-l-4 border-gray-400 pl-6 py-4 bg-gray-50 italic text-lg text-gray-700">
+                "Justice is truth in action. We cannot remain silent in the face of oppression."
+            </blockquote>
         </div>
-        
-        <!-- Divider -->
-        <div class="h-1 bg-gradient-to-r from-red-600 via-green-600 to-black my-8 rounded-full shadow-lg"></div>
-        
-        <!-- Additional Tailwind Features -->
-        <div class="mt-8 p-6 bg-gradient-to-r from-black/50 to-green-900/30 rounded-2xl border border-green-600">
-            <h2 class="text-2xl font-bold text-green-400 mb-4">Enhanced with Tailwind CSS</h2>
-            <div class="flex flex-wrap gap-4">
-                <span class="bg-red-600 text-white px-4 py-2 rounded-full text-sm font-medium">Modern Design</span>
-                <span class="bg-green-600 text-white px-4 py-2 rounded-full text-sm font-medium">Responsive Layout</span>
-                <span class="bg-black border border-white text-white px-4 py-2 rounded-full text-sm font-medium">Smooth Animations</span>
+
+        <!-- Actions -->
+        <div class="text-center mb-12 fade-in">
+            <h2 class="text-2xl font-medium text-gray-900 mb-6">Ways to Help</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="bg-gray-100 text-gray-800 px-4 py-2 rounded-full">Learn & Educate</span>
+                <span class="bg-gray-100 text-gray-800 px-4 py-2 rounded-full">Support Relief Organizations</span>
+                <span class="bg-gray-100 text-gray-800 px-4 py-2 rounded-full">Advocate for Peace</span>
+                <span class="bg-gray-100 text-gray-800 px-4 py-2 rounded-full">Share Resources</span>
             </div>
         </div>
+
+        <!-- Footer -->
+        <div class="text-center text-gray-500 fade-in">
+            <p class="text-sm">
+                Together we can work towards a future where all people live in 
+                peace, dignity, and freedom.
+            </p>
+        </div>
+
     </div>
 </body>
 </html>
